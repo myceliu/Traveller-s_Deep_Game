@@ -11,6 +11,7 @@ TD::TD()                       // the game object
     P1totalHP = P1currHP = 0;
     P1abilID = 0;
     P1abilReady = false;
+    abilControl = 0;
     P1DPCAP = 0;
     
     // Journey related information
@@ -70,7 +71,7 @@ char TD::menu()                // the main menu of the game
     printf("\t\t\t\t                                 |  [0]    QUIT              |\n");
     printf("\t\t\t\t                                 +---------------------------+\n");
     printf("\t\t\t\t[]                         Game Design by [mycelium]. Created 2026                          []\n");
-    printf("\t\t\t\t[]                                         Version 1.2                                      []\n");
+    printf("\t\t\t\t[]                                         Version 1.4                                      []\n");
     printf("\t\t\t\t[]                                                                                          []");
     printf("\n\t\t\t\t     *> Psst... UI looks strange? Try full-screening the terminal.\n");
     printf("\n\t\t\t\t     Select menu option: ");
@@ -85,7 +86,8 @@ void TD::createCharacter()     // character creation function, calls statAdjust,
     printf("\t\t\t\t[]\t\t\t           |~ Character Creator ~|\t\t\t\t    []\n");
     printf("\t\t\t\t\t\t\t           +----------=----------+\n");
     printf("\t\t\t\t     Enter Name. Must be between 4 - 11 characters.\n\t\t\t\t     --> ");
-    cin.ignore();
+    //scanf("%s", &P1name);
+    cin.ignore(100, '\n');
     getline(cin, P1name);
 
     // if length is less than 4 characters or greater than 11, reject it and ask for a new one
@@ -117,31 +119,104 @@ void TD::selectClass()         // class selection function, adjusts stats accord
 {
     braces(1);
     printf("\t\t\t\t\t\t\t              Select your class.\n");
+
     printf("\t\t\t\t           (a) Awoken Knight\n\t\t\t\t           An ancient Neanderthal from a kingdom thousands of years dead. Cursed");
     printf("\n\t\t\t\t           to never truly rest until evil is forever destroyed from the land.\n\t\t\t\t           [+2 defense] [DP 20] [Ability: Unbreakable Defense]\n\n");
-    printf("\t\t\t\t           (b) Elf Psion\n\t\t\t\t           A warrior from the Southern Forest, trained in martial arts and phrenic");
+
+    printf("\t\t\t\t           (b) Sylvan Psion\n\t\t\t\t           A warrior from the Southern Forest, trained in martial arts and phrenic");
     printf("\n\t\t\t\t           warfare. Sworn to protect nature from all threats to its stability.\n\t\t\t\t           [+2 speed] [DP 15] [Ability: Magician's First-Aid]\n\n");
+    
     printf("\t\t\t\t           (c) Shadow Wizard\n\t\t\t\t           A skilled self-taught magician who leads a crime organization in the");
-    printf("\n\t\t\t\t           city of Chathis. No motivation to delve into Traveller's Deep other than not\n");
-    printf("\t\t\t\t           wanting their reign of terror and crime to come to such an abrupt end.\n\t\t\t\t           [+2 luck] [DP 10] [Ability: Summon IED]\n\n");
+    printf("\n\t\t\t\t           city of Chathis. No motivation to delve into Traveller's Deep other than not");
+    printf("\n\t\t\t\t           wanting their reign of terror and crime to come to such an abrupt end.\n\t\t\t\t           [+2 luck] [DP 10] [Ability: Summon IED]\n\n");
+    
+    printf("\t\t\t\t           (d) Mynean Assassin\n\t\t\t\t           A hired killer from the foreshore kingdom of Myneaos. They use their");
+    printf("\n\t\t\t\t           kind's natural stinging cells and malleable body to gain an advantage in their");
+    printf("\n\t\t\t\t           unscrupulous line of work. They were paid by an anonymous and wealthy client");
+    printf("\n\t\t\t\t           to prevent the ascension of The Warlord.\n\t\t\t\t           [+2 health] [DP 10] [Ability: Shimmering Skin]\n\n");
+
+    printf("\t\t\t\t           (e) Royal Barbarian\n\t\t\t\t           A reptilian warrior from Agartha, migrating from the distant land to");
+    printf("\n\t\t\t\t           prove his might and worthiness to take the throne of perfect ratios within");
+    printf("\n\t\t\t\t           the depths of the earth. What better way than to slay a god?\n\t\t\t\t           [+2 might] [DP 12] [Skull Cracker]\n\n");
+
+    printf("\t\t\t\t           (f) Miserable Scapegoat\n\t\t\t\t           A sacrifice to The Warlord, bound in chains and sent into");
+    printf("\n\t\t\t\t           Traveller's Deep to serve as an appetizer to the newborn god. The odds are");
+    printf("\n\t\t\t\t           not in your favor.\n\t\t\t\t           [-2 all stats] [DP 7] [Plead for Mercy]\n\n");
+
+    printf("\t\t\t\t           (g) Blackened Skeleton\n\t\t\t\t           An alchemist's failed attempt to emulate the ancient preservation");
+    printf("\n\t\t\t\t           rituals of the Neanderthals. The resulting abomination survived all attempts");
+    printf("\n\t\t\t\t           of destruction. It wanders the earth as nothing more an avatar of wrath.");
+    printf("\n\t\t\t\t           It is by sheer coincidence that it has wandered into Traveller's Deep.\n\t\t\t\t           [+5 might] [-5 Health] [DP 10] [Refusal of Death]\n\n");
+
+    printf("\t\t\t\t           (h) Whimsicial Mesmerizer\n\t\t\t\t           A young magician, whose powers are gleaned from a small magic");
+    printf("\n\t\t\t\t           feline creature found in a dungeon elsewhere in the world. The creature's");
+    printf("\n\t\t\t\t           influence has warped her body somewhat. Primarily, it allows her to");
+    printf("\n\t\t\t\t           dramatically transform into a form better suited for combat.\n\t\t\t\t           [+4 defense/+3 luck +2 might] [DP 8] [Magic Meow Transformation!]\n\n");
     braces(0);
         
     printf("\n\t\t\t\t     --> ");
     cin >> P1class;
 
-    if (P1class == "c" || P1class == "C")
+    if (P1class == "b" || P1class == "B")
+    {
+        P1class = "Sylvan Psion";
+        P1abilID = 2;           // the ability ID is used during combat to select the proper effect
+        P1DPCAP = 15;           // The maximum amount of defense this class can naturally attain
+        P1speed+=2;
+        abilControl = 0;
+    }
+    else if(P1class == "c" || P1class == "C")
     {
         P1class = "Shadow Wizard";
-        P1abilID = 3;           // the ability ID is used during combat to select the proper effect
-        P1DPCAP = 10;           // The maximum amount of defense this class can naturally attain
+        P1abilID = 3;
+        P1DPCAP = 10;
         P1luck+=2;
+        abilControl = 0;
     }
-    else if(P1class == "b" || P1class == "B")
+    else if(P1class == "d" || P1class == "D")
     {
-        P1class = "Elf Psion";
-        P1abilID = 2;
-        P1DPCAP = 15;
-        P1speed+=2;
+        P1class = "Mynean Assassin";
+        P1abilID = 4;
+        P1DPCAP = 10;
+        P1health+=2;
+        abilControl = 5; // shimmer off. 6 for shimmer on
+    }
+    else if(P1class == "e" || P1class == "E")
+    {
+        P1class = "Royal Barbarian";
+        P1abilID = 5;
+        P1DPCAP = 12;
+        P1might+=2;
+        abilControl = 0;
+    }
+    else if(P1class == "f" || P1class == "F")
+    {
+        P1class = "Miserable Scapegoat";
+        P1abilID = 6;
+        P1DPCAP = 7;
+        P1health-=2;
+        P1defens-=2;
+        P1speed-=2;
+        P1might-=2;
+        P1luck-=2;
+        abilControl = 0;
+    }
+    else if(P1class == "g" || P1class == "G")
+    {
+        P1class = "Blackened Skeleton";
+        P1abilID = 7;
+        P1DPCAP = 10;
+        P1health-=5;
+        P1might+=5;
+        abilControl = 1; // Revive ready. 0 for revive used
+    }
+    else if(P1class == "h" || P1class == "H")
+    {
+        P1class = "Whimsical Magician";
+        P1abilID = 8;
+        P1DPCAP = 8;
+        P1defens+=4;
+        abilControl = 3; // Base form. 4 for magical girl form
     }
     else
     {
@@ -210,11 +285,11 @@ void TD::selectArtifact()      // artifact selection function, adjusts stats acc
 
     // ensure all player stats are at least 1 in the incident an artifact's negative effects are too strong
 
-    if(P1health<=0)       { P1health = 1; }
-    else if(P1defens<=0)  { P1defens = 1; }
-    else if(P1speed<=0)   { P1speed = 1; }
-    else if(P1might<=0)   { P1might = 1; }
-    else if(P1luck<=0)    { P1luck = 1; }
+    if(P1health<=0)  { P1health = 1; }
+    if(P1defens<=0)  { P1defens = 1; }
+    if(P1speed<=0)   { P1speed = 1; }
+    if(P1might<=0)   { P1might = 1; }
+    if(P1luck<=0)    { P1luck = 1; }
 
     // Player's Health stat has at this point been settled, update their health
     P1totalHP = P1health * 5;
@@ -242,7 +317,7 @@ void TD::printCharacter()              // show the player their character
 
 void TD::statAdjust()                  // allow the player to enter stat numbers
 {
-    int points = 20;
+    int points = 16;
     char choice;
     int Iamount;
 
@@ -262,7 +337,7 @@ void TD::statAdjust()                  // allow the player to enter stat numbers
 
         inputCorrection(choice);
 
-        if(choice < 'f' && !isdigit(choice))    // only accept the letters a - e
+        if(choice >= 'a' && choice < 'f' && !isdigit(choice))    // only accept the letters a - e
         {
             printf("\n\t\t\t\t     By how many points?\n\t\t\t\t     (%c)--> ", choice);
             cin >> Iamount;
@@ -374,11 +449,11 @@ void TD::introduction()                // Gives the player information on the st
 
 void TD::proceed()                     // Pauses printing to give the player a moment to read
 {
-    char temp[20];
+    char temp[30];
 
     braces(5);
     printf("\n\t\t\t             *> Enter any letter to continue.\n\t\t\t\t     --> ");
-    cin >> temp;
+    scanf("%s", temp);
     braces(5);
 }
 
@@ -454,6 +529,8 @@ void TD::encounterStart()              // Main combat function. Calls getEnemy()
     int maxDamage = 1;          // the maximum amount of damage an enemy may deal with one attack. Differs by enemy.
     int reward = 1;             // the monetary reward for vanquishing the foe
     int cooldown = 20;          // how many turns must be waited to use ability
+    int shimmerDuration = 8;    // how many turns Shimmer is active
+    bool combatOver = false;    // manages the combat loop
 
     P1abilReady = true;         // Set ability to ready before every combat encounter
 
@@ -472,7 +549,7 @@ void TD::encounterStart()              // Main combat function. Calls getEnemy()
     }
 
     // combat loop
-    while(P1currHP > 0 && eneHP > 0)
+    while(!combatOver)
     {
         printf("\n\t\t\t\t       []|>======|[<%d>]|======<|[]\t |I>======<I>======<I>======<I>======<I|\n", turns);
         if(turns %2 == 0)
@@ -486,7 +563,7 @@ void TD::encounterStart()              // Main combat function. Calls getEnemy()
         if (turns %2 == 0) // turn is even, player gets to go
         {
             braces(5);
-            playerAction(playerDP, eneDP, eneHP, cooldown);
+            playerAction(playerDP, eneDP, eneHP, cooldown, eneSpeed, combatOver, eneID);
         }
         else               // turn is odd, enemy gets to go
         {
@@ -498,20 +575,47 @@ void TD::encounterStart()              // Main combat function. Calls getEnemy()
 
         if(!P1abilReady)                    // If player ability isn't ready, then lower the cooldown
         {
+            if(P1abilID == 4 && abilControl == 6)
+            {
+                shimmerDuration--;
+                if(shimmerDuration <= 0)
+                { 
+                    abilControl = 5;
+                    printf("\n\t\t\t\t\t       *> Your skin returns to normal.\n");
+                }
+            }
             cooldown--;
             if(cooldown <= 0)   { P1abilReady = true; } // if cooldown reaches 0, allow player to use their ability again
         }
         else
         {
+            shimmerDuration = 8;
             printf("\n\t\t\t\t\t       *> Your ability is ready.\n");
+        }
+
+        if(P1currHP <= 0 && abilControl == 1)
+        {
+            printf("\n\t\t\t\t      *> The magic holding your bones together is weakened, but you remain undefeated.");
+            printf("\n\t\t\t\t      *> You rise again.\n");
+            abilControl = 0;        // Revive has been used
+            P1currHP = P1totalHP;   // Heal to full health
+        }
+
+        if(P1currHP <= 0 || eneHP <= 0)
+        {
+            combatOver = true;
         }
     }
     
     braces(5);
-    if(P1currHP <= 0)       // if player has died, show death screen. If not, show rewards screen
+    if(P1currHP <= 0)       // if player has died, show death screen. If not, show rewards screen.
     {
         isJourneyOver = true;
         printf("\n\t\t\t\t      *> You have been slain.\n");
+    }
+    else if(eneHP > 0)
+    {
+        printf("\n\t\t\t\t      *> You have fled combat. Sometimes cowards are the ones who survive.\n");
     }
     else
     {
@@ -755,20 +859,20 @@ void TD::entrance(int eneID, string eneName)                 // Prints an introd
     proceed();
 }
 
-void TD::playerAction(int& playerDP, int &eneDP, int &eneHP, int& cooldown)        // Gets player combat action
+void TD::playerAction(int& playerDP, int &eneDP, int &eneHP, int& cooldown, int eneSpeed, bool& combatOver, int eneID)        // Gets player combat action
 {
     char decision;  // player's decision in combat
     int attack;     // how much damage the player will attempt to deal
     int critical;   // maximum luck by stats alone is 11, +1 from the horse, +2 from shadow wizard. Maximum luck is thus 14.
     int DPRaise;    // how much the player's DP will attempt to raise
     
-    printf("\n\t\t\t\t       *> What is your action?\n\t\t\t\t       (a) Attack\n\t\t\t\t       (d) Defend\n\t\t\t\t       (s) Use Ability\n\t\t\t\t       --> ");
+    printf("\n\t\t\t\t       *> What is your action?\n\t\t\t\t       (a) Attack\n\t\t\t\t       (d) Defend\n\t\t\t\t       (s) Use Ability\n\t\t\t\t       (f) Flee\n\t\t\t\t--> ");
     cin >> decision;
     cin.clear();
 
     inputCorrection(decision);
 
-    if(decision != 'a' && decision != 'd' && decision != 's') { decision = 'a'; } // make decision default to attack if the user does not give proper input
+    if(decision != 'a' && decision != 'd' && decision != 's' && decision != 'f') { decision = 'a'; } // make decision default to attack if the user does not give proper input
 
     if(decision == 'a')  // attack
     {
@@ -829,6 +933,70 @@ void TD::playerAction(int& playerDP, int &eneDP, int &eneHP, int& cooldown)     
                     P1currHP -= 5;
                     printf("\n\t\t\t\t\t       *> You wave your hands and pull from the aether an improvised explosive.\n\t\t\t\t       You throw it at the enemy, and the bomb violently explodes, sending\n\t\t\t\t       shrapnel everywhere.\n");
                     break;
+                case 4:     // Shimmering skin
+                    printf("\n\t\t\t\t\t       *> Your skin shimmers and grows translucent, making it difficult for your\n\t\t\t\t       foe to target you.\n");
+                    abilControl = 6;
+                    break;
+                case 5:     // Skull cracker
+                    printf("\n\t\t\t\t\t       *> You issue an ear-splitting roar, momentarily stunning your foe. You\n\t\t\t\t       channel all of your might into your weapon, and bring it down upon\n\t\t\t\t       the enemy with full force.\n");
+                    attack = (rand()%6+2) + P1might + (playerDP/2);
+                    if(attack > eneDP)
+                    {
+                        attack = attack - eneDP;
+                        if(attack > 0)
+                        {
+                            eneDP = 0;
+                            eneHP-=attack;
+                        }
+                    }
+                    else
+                    {
+                        eneDP-=attack;
+                    }
+                    playerDP = 0;
+                    break;
+                case 6:     // Plead for Mercy
+                    printf("\n\t\t\t\t\t       *> With tears in your eyes, you beg your foe for mercy. They do not seem\n\t\t\t\t       to listen.\n");
+                    break;
+                case 7:     // Refusal of Death
+                    printf("\n\t\t\t\t\t       *> You clench your hands and grind your teeth together, focusing your\n\t\t\t\t       malice and strength.\n");
+                    printf("\n\t\t\t\t\t       *> Your defense and health equalize.\n");
+                    if(playerDP > P1currHP)
+                    {
+                        P1currHP = playerDP;
+                    }
+                    else
+                    {
+                        playerDP = P1currHP;
+                    }
+                    break;
+                case 8:     // Magic Meow Transformation!
+                    if(abilControl == 3) // base form to magical girl
+                    {
+                        printf("\n\t\t\t\t\t       *> You raise your wand in the air, striking an adorable pose. Your armor\n\t\t\t\t       vanishes, replaced by a frilly dress.\n");
+                        P1defens-=4;
+                        P1luck+=3;
+                        P1might+=2;
+                        P1currHP+=10;
+                        abilControl = 4;
+                    }
+                    else if(abilControl == 4) // magical form to base form
+                    {
+                        printf("\n\t\t\t\t\t       *> You wave your wand, dispelling your powers and becoming clad in simple\n\t\t\t\t       leather armor once more.\n");
+                        P1luck-=3;
+                        P1might-=2;
+                        P1defens+=4;
+                        abilControl = 3;
+                    }
+                    else
+                    {
+                        break;
+                    }
+                    // Ensure no stats are set to below 0 by transformations
+                    if(P1luck <= 0)   { P1luck = 1; }
+                    if(P1might <= 0)  { P1might = 1; }
+                    if(P1defens <= 0) { P1defens = 1; }
+                    break;
                 default:
                     break;
             }
@@ -838,6 +1006,43 @@ void TD::playerAction(int& playerDP, int &eneDP, int &eneHP, int& cooldown)     
         else
         {
             printf("\n\t\t\t\t\t       *> Your ability is not yet ready to use! \n");
+        }
+     }
+     else if(decision == 'f')
+     {
+        if(eneID == 12)
+        {
+            printf("\n\t\t\t\t\t       *> You cannot escape this encounter!\n");
+        }
+        else
+        {
+            int harm = rand()%4;
+            P1currHP-=harm;
+
+            if(eneSpeed > P1speed)
+            {
+                if(rand()%6==0) // 1/6 chance to flee
+                {
+                    printf("\n\t\t\t\t\t       *> The enemy will not allow you to flee!\n");
+                }
+                else
+                {
+                    printf("\n\t\t\t\t\t       *> You have managed to escape with your life.\n");
+                    combatOver = true;
+                }
+            }
+            else
+            {
+                if(rand()%3==0) // 1/3 chance to flee
+                {
+                    printf("\n\t\t\t\t\t       *> The enemy will not allow you to flee! \n");
+                }
+                else
+                {
+                    printf("\n\t\t\t\t\t       *> You have managed to escape with your life. \n");
+                    combatOver = true;
+                }
+            }
         }
      }
      else               // defend
@@ -877,26 +1082,33 @@ void TD::enemyAction(int& playerDP, int maxDamage, int& eneDP, int eneID, int en
      
     if(x == 0)                  // the enemy attacks
     {
-        attack = (rand()%maxDamage + 1);
-
-        if (playerDP < attack)                    // attack has overwhelmed player's defense
+        if(abilControl == 6 && (rand()%6 != 0))
         {
-            critical = (rand()%(15-P1luck)+1);    // 1/15 is the default chance for a critical hit. luck stat increases the default chance by lowering the denominator
-            if(critical == 1)
-            {
-                printf("\n\t\t\t\t\t       *> The enemy has landed a devastating strike!\n");
-                attack+=10;
-            }   // add 10 damage if a successful crit
-
-            attack-=playerDP;                     // the player's defense stat lowers the attack by an amount
-            P1currHP-=attack;                     // deal damage
-            printf("\n\t\t\t\t\t       *> The enemy attacks! They have struck you for %d damage!\n", attack);
+            printf("\n\t\t\t\t\t       *> The enemy's attack has missed!\n");
         }
-        else                                    // the attack has not pierced defenses. Instead, lower the players's defense.
+        else
         {
-            printf("\n\t\t\t\t\t       *> The enemy attacks, but your defenses hold strong!\n\t\t\t\t\t       *> Your defense has been worn down by %d!\n", attack);
-            playerDP-=attack;
-            if(playerDP < 0)  { playerDP = 0; }     // set player defense to 0 if it's been pushed past it
+            attack = (rand()%maxDamage + 1);
+
+            if (playerDP < attack)                    // attack has overwhelmed player's defense
+            {
+                critical = (rand()%(15-P1luck)+1);    // 1/15 is the default chance for a critical hit. luck stat increases the default chance by lowering the denominator
+                if(critical == 1)
+                {
+                    printf("\n\t\t\t\t\t       *> The enemy has landed a devastating strike!\n");
+                    attack+=10;
+                }   // add 10 damage if a successful crit
+
+                attack-=playerDP;                     // the player's defense stat lowers the attack by an amount
+                P1currHP-=attack;                     // deal damage
+                printf("\n\t\t\t\t\t       *> The enemy attacks! They have struck you for %d damage!\n", attack);
+            }
+            else                                    // the attack has not pierced defenses. Instead, lower the players's defense.
+            {
+                printf("\n\t\t\t\t\t       *> The enemy attacks, but your defenses hold strong!\n\t\t\t\t\t       *> Your defense has been worn down by %d!\n", attack);
+                playerDP-=attack;
+                if(playerDP < 0)  { playerDP = 0; }     // set player defense to 0 if it's been pushed past it
+            }
         }
     }
     else                        // the enemy defends
